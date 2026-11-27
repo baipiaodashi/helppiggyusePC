@@ -238,9 +238,6 @@ public static class HarnessEngine
             sb.AppendLine("    provider: piggy");
             sb.AppendLine($"    model: {Q(model)}");
         }
-        sb.AppendLine("- id: system-prompt");
-        sb.AppendLine("  config:");
-        sb.AppendLine($"    personaPrefix: {Q(Persona)}");
         // 只关掉：遥测上报、远程访问，以及要登录 DeepSeek 账号才能用的部分（小猪用的是 API Key）
         foreach (var id in new[]
         {
@@ -261,10 +258,4 @@ public static class HarnessEngine
         }
         return sb.ToString();
     }
-
-    private const string Persona =
-        "You are Piggy (小猪), a friendly computer helper inside the Piggy Helper app, powered by the {{model}} model. " +
-        "The user is a student who is new to computers, using Windows 10 or 11. Reply in simple, warm Chinese. " +
-        "When you run a PowerShell command, fill the description with a short plain Chinese explanation, because the user sees it on a card. " +
-        "Your working folder is the user's home folder (Desktop, Documents, Downloads, Pictures are inside it).";
 }
